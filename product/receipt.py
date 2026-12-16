@@ -5,7 +5,7 @@ import re
 from datetime import datetime
 
 _ID = re.compile(r"Mã đơn:\s*DH[\s\-]?(\d{3})\b", re.I)
-_DATE = re.compile(r"Ngày giao:\s*(\S+)")
+_DATE = re.compile(r"Ngày giao:\s*(\S+)", re.I)
 # Mọi dạng ngày phiếu giao hay gặp. Đầu ra LUÔN là ISO YYYY-MM-DD, hoặc None khi không đọc được (B5).
 _DATE_FORMATS = ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d", "%d.%m.%Y", "%Y/%m/%d")
 

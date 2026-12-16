@@ -17,8 +17,10 @@ def history(memory: dict, customer_id: str, order_id: str | None) -> dict:
     """
     events = memory.get(customer_id, []) if isinstance(memory, dict) else []
     comps = [e for e in events if isinstance(e, dict) and _is_ledger_comp(e, order_id)]
+    # Ghi chú chỉ là dữ liệu; ghi chú thiếu text/by/at không có bằng chứng -> bỏ, không làm sập phần trí nhớ.
     notes = [{"text": e["text"], "by": e["by"], "at": e["at"]}
-             for e in events if isinstance(e, dict) and e.get("type") == "note"]
+             for e in events if isinstance(e, dict) and e.get("type") == "note"
+             and all(e.get(k) for k in ("text", "by", "at"))]
     return {"prior_comp": sum(int(e["amount"]) for e in comps),
             "events": [{k: e[k] for k in ("order_id", "amount", "at", "by")} for e in comps],
             "notes": notes}

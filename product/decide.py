@@ -67,5 +67,5 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
             "amount": amount, "needs_approval": needs_approval, "reason": reason, "proposal": proposal,
             "explanation": (f"Đơn {oid} giao trễ {late} ngày. Theo điều khoản {knowledge['policy_id']}, "
-                            f"bồi thường {amount:,}đ".replace(",", ".")
+                            "bồi thường " + f"{amount:,}".replace(",", ".") + "đ"
                             + (" (đang chờ người duyệt vì vượt 300.000đ)." if needs_approval else "."))}

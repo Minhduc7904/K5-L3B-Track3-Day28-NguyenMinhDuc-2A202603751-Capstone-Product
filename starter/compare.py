@@ -1,7 +1,6 @@
 """CP4 · So có cặp trước và sau khi sửa, trên CÙNG manifest (Video L3, N20, N23)."""
 from __future__ import annotations
 
-import math
 from math import comb
 
 
@@ -36,8 +35,7 @@ def same_manifest(sha_before: str, sha_after: str, frozen_sha: str) -> bool:
 
 
 def _delta(after, before):
-    d = after - before
-    return round(d, 4) if math.isfinite(d) else None
+    return round(after - before, 4)
 
 
 def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, frozen_sha: str) -> dict:

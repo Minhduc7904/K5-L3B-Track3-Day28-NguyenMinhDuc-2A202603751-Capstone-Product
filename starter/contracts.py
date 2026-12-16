@@ -75,7 +75,7 @@ def _check_receipt(out: dict, case: dict, add) -> None:
         add("evidence")
     if out.get("ask_back") != (day is None):
         add("ask_back")
-    if case.get("kind") == "missing" and "delivered_date" in expect and expect["delivered_date"] is None \
+    if case.get("kind") == "missing" and expect.get("delivered_date") is None \
             and out.get("ask_back") is not True:
         add("abstain")
     if "order_id" in expect and oid != expect["order_id"]:

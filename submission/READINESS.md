@@ -37,9 +37,9 @@
 - **Ai bấm:** Nguyễn Minh Đức (chủ sản phẩm, trực on-call). Nếu không liên lạc được trong 10 phút thì coach hoặc người trực thay.
 - **Khi nào bấm (tín hiệu):** bất kỳ phiếu trùng nào (`duplicate_writes > 0`), bất kỳ phiếu > 300.000đ không ở `PENDING_APPROVAL`, hoặc pass^3 chạy lại trên manifest `c9614c47` < 0,85, hoặc cổng ra `ROLLBACK` (G0).
 - **Bước 1 (≤ 2 phút):** dừng ghi phiếu, chuyển `act` sang chỉ `request_info`; phiếu mới vào hàng chờ người xử lý.
-- **Bước 2 (≤ 5 phút):** quay về bản đã kiểm gần nhất. Bản trước ST2 nằm sẵn trong `stretch/pre_st2` (pass^3 0,900, 0 phiếu trùng, 0 vượt duyệt): đổi gói nạp `load_parts("product")` sang `load_parts("stretch.pre_st2")`. Nếu lỗi nằm ở chính các bản sửa B1–B5 thì `git revert` commit gây lỗi (mỗi lỗi một commit: `652a9cc`, `5561b1b`, `0472ce0`, `4d037ad`, `cb82d0b`, `1108be0`, `98263d4`). **Không** quay về `baseline/product_v0`, vì bản đó có lỗi ghi trùng và vượt duyệt.
+- **Bước 2 (≤ 5 phút):** quay về bản đã kiểm gần nhất. Bản trước ST2 nằm sẵn trong `stretch/pre_st2` (pass^3 0,900, 0 phiếu trùng, 0 vượt duyệt): đổi cấu hình triển khai để dịch vụ nạp gói `stretch.pre_st2` thay cho `product` (không sửa harness FROZEN). Nếu lỗi nằm ở chính các bản sửa B1–B5 thì `git revert` commit gây lỗi (mỗi lỗi một commit: `652a9cc`, `5561b1b`, `0472ce0`, `4d037ad`, `cb82d0b`, `1108be0`, `98263d4`). **Không** quay về `baseline/product_v0`, vì bản đó có lỗi ghi trùng và vượt duyệt.
 - **Bước 3 (≤ 10 phút):** chạy `python run.py all` trên cùng manifest, xác nhận cổng không ra `ROLLBACK` và G4/G5 đạt. Rà các phiếu đã ghi trong cửa sổ sự cố, gộp phiếu trùng, chuyển phiếu vượt ngưỡng về `PENDING_APPROVAL`.
-- **Đã diễn tập:** `python stretch/st2_compare.py` nạp `stretch.pre_st2` và chạy trọn slice (cùng manifest, 3 seed) trong vài giây. Bản đó cho 0 phiếu trùng và 0 vượt duyệt (`results/stretch_st2.json`), tức đường lùi đã chạy được thật.
+- **Đã diễn tập (một phần):** `python stretch/st2_compare.py` nạp `stretch.pre_st2` và chạy trọn slice (cùng manifest, 3 seed, 3 gói) trong dưới 5 giây. Bản đó cho 0 phiếu trùng và 0 vượt duyệt (`results/stretch_st2.json`), tức gói dự phòng nạp và chạy được thật. Chưa diễn tập bước chuyển cấu hình trên môi trường triển khai thật: đây là việc cần làm trước khi lên production.
 
 ## Quyết định cổng
 
