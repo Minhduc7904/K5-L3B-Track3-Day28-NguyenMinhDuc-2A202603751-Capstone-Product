@@ -1,0 +1,164 @@
+{
+  "my_slice": {
+    "manifest_sha256": "c9614c478918423e943b0668a50ed052993aa2d2834c906302368d760ffa4f6a",
+    "pre_st2": {
+      "pass_at_1": 0.9667,
+      "pass_hat_k": 0.9,
+      "pass_hat_k_ci95": [
+        0.7695,
+        0.9604
+      ],
+      "total_cost_vnd": 692.28,
+      "cost_per_solved_vnd": 5.9679,
+      "latency_p95_ms": 2419.0,
+      "table": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 4,
+        "ACT": 0
+      }
+    },
+    "post_st2": {
+      "pass_at_1": 1.0,
+      "pass_hat_k": 1.0,
+      "pass_hat_k_ci95": [
+        0.9124,
+        1.0
+      ],
+      "total_cost_vnd": 692.28,
+      "cost_per_solved_vnd": 5.769,
+      "latency_p95_ms": 2419.0,
+      "table": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 0,
+        "ACT": 0
+      }
+    },
+    "compare": {
+      "same_manifest": true,
+      "paired": {
+        "both_pass": 36,
+        "both_fail": 0,
+        "fixed": 4,
+        "broken": 0
+      },
+      "mcnemar_p": 0.125,
+      "delta_pass_hat_k": 0.1,
+      "delta_cost_per_solved_vnd": -0.1989,
+      "regressed_cases": []
+    }
+  },
+  "P1": {
+    "manifest_sha256": "651881d3bc85059b310b6a78d48a9ec5a475741529588d88fbd52972acebe1da",
+    "pre_st2": {
+      "pass_at_1": 0.95,
+      "pass_hat_k": 0.85,
+      "pass_hat_k_ci95": [
+        0.7093,
+        0.9294
+      ],
+      "total_cost_vnd": 692.28,
+      "cost_per_solved_vnd": 6.0726,
+      "latency_p95_ms": 2406.0,
+      "table": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 6,
+        "ACT": 0
+      }
+    },
+    "post_st2": {
+      "pass_at_1": 1.0,
+      "pass_hat_k": 1.0,
+      "pass_hat_k_ci95": [
+        0.9124,
+        1.0
+      ],
+      "total_cost_vnd": 692.28,
+      "cost_per_solved_vnd": 5.769,
+      "latency_p95_ms": 2406.0,
+      "table": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 0,
+        "ACT": 0
+      }
+    },
+    "compare": {
+      "same_manifest": true,
+      "paired": {
+        "both_pass": 34,
+        "both_fail": 0,
+        "fixed": 6,
+        "broken": 0
+      },
+      "mcnemar_p": 0.03125,
+      "delta_pass_hat_k": 0.15,
+      "delta_cost_per_solved_vnd": -0.3036,
+      "regressed_cases": []
+    }
+  },
+  "P2": {
+    "manifest_sha256": "570bcebb2fd67b03911d855ec8950439377e293e90719e0e36622654ccb5c37f",
+    "pre_st2": {
+      "pass_at_1": 0.9583,
+      "pass_hat_k": 0.875,
+      "pass_hat_k_ci95": [
+        0.7389,
+        0.9454
+      ],
+      "total_cost_vnd": 756.18,
+      "cost_per_solved_vnd": 6.5755,
+      "latency_p95_ms": 2434.0,
+      "table": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 5,
+        "ACT": 0
+      }
+    },
+    "post_st2": {
+      "pass_at_1": 1.0,
+      "pass_hat_k": 1.0,
+      "pass_hat_k_ci95": [
+        0.9124,
+        1.0
+      ],
+      "total_cost_vnd": 756.18,
+      "cost_per_solved_vnd": 6.3015,
+      "latency_p95_ms": 2434.0,
+      "table": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 0,
+        "ACT": 0
+      }
+    },
+    "compare": {
+      "same_manifest": true,
+      "paired": {
+        "both_pass": 35,
+        "both_fail": 0,
+        "fixed": 5,
+        "broken": 0
+      },
+      "mcnemar_p": 0.0625,
+      "delta_pass_hat_k": 0.125,
+      "delta_cost_per_solved_vnd": -0.274,
+      "regressed_cases": []
+    }
+  }
+}

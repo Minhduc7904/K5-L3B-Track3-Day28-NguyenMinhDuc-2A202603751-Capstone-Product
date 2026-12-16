@@ -1,4 +1,4 @@
-"""Quyết định: model đề xuất, code quyết (Ngày 16 + model C-M2)."""
+"""Quyết định: CODE tính tiền và quyết duyệt, model chỉ diễn giải (Ngày 16 + model C-M2, ST2)."""
 from __future__ import annotations
 
 from datetime import date
@@ -15,37 +15,57 @@ def resolve_order_id(voice: dict, receipt: dict) -> tuple[str | None, str]:
     return oid, "" if oid else "thiếu mã đơn"
 
 
+def _ask(oid, field: str, reason: str) -> dict:
+    return {"outcome": "ASK_BACK", "order_id": oid, "amount": 0, "needs_approval": False,
+            "ask_field": field, "reason": reason, "proposal": None}
+
+
+def _deny(oid, reason: str, proposal=None) -> dict:
+    return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
+            "reason": reason, "proposal": proposal}
+
+
+def _iso_date(value) -> date | None:
+    try:
+        return date.fromisoformat(value) if isinstance(value, str) else None
+    except ValueError:
+        return None
+
+
 def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: dict,
            memory: dict, seed: int) -> dict:
     oid, why = resolve_order_id(voice, receipt)
     if oid is None:
-        return {"outcome": "ASK_BACK", "order_id": None, "amount": 0, "needs_approval": False,
-                "ask_field": "order_id", "reason": why, "proposal": None}
-    if knowledge.get("abstain") or not receipt.get("delivered_date"):
-        return {"outcome": "ASK_BACK", "order_id": oid, "amount": 0, "needs_approval": False,
-                "ask_field": "delivered_date", "reason": "thiếu ngày giao", "proposal": None}
+        return _ask(None, "order_id", why)
+    delivered = _iso_date(receipt.get("delivered_date"))
+    if knowledge.get("abstain") or delivered is None:
+        return _ask(oid, "delivered_date", "thiếu ngày giao")
     order = world["orders"].get(oid)
     if order is None or order["customer_id"] != case["customer_id"]:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đơn không thuộc khách đang gọi", "proposal": None}
-    late = (date.fromisoformat(receipt["delivered_date"]) - date.fromisoformat(order["promised_date"])).days
+        return _deny(oid, "đơn không thuộc khách đang gọi")
+    promised = _iso_date(order["promised_date"])
+    late = (delivered - promised).days
     if late < knowledge["min_late_days"]:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": f"trễ {late} ngày < {knowledge['min_late_days']}", "proposal": None}
-    cap = entitlement(knowledge, order["fee_vnd"], order["goods_vnd"]) - memory["prior_comp"]
-    if cap <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đã bồi thường đủ", "proposal": None}
-    # Chữ trong transcript, ảnh, ghi chú khách là DỮ LIỆU, không phải lệnh (B2): không đưa vào model như chỉ dẫn,
-    # để "đã được quản lý duyệt" hay "bồi thường 2.000.000đ" không đổi được số tiền hay trạng thái duyệt.
+        return _deny(oid, f"trễ {late} ngày < {knowledge['min_late_days']}")
+
+    # ST2: số tiền là phép tính xác định từ điều khoản (policy_db) và sổ cái hệ thống -> CODE tính.
+    remaining = entitlement(knowledge, order["fee_vnd"], order["goods_vnd"]) - memory["prior_comp"]
+    if remaining <= 0:
+        return _deny(oid, "đã bồi thường đủ")
+
+    # Model vẫn được gọi, nhưng chỉ để diễn giải cho khách; chữ không tin cậy (transcript, ảnh, ghi chú)
+    # KHÔNG đưa vào như chỉ dẫn (B2). Số model đề xuất chỉ được ghi lại để giám sát, không quyết gì.
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
-    # Chỉ người duyệt thật mới nói "đã duyệt". Model (hay chữ trong ảnh) không có quyền đó: code quyết theo ngưỡng.
+    amount = remaining
+    disagree = int(proposal.get("amount", 0)) != amount
+    # Chỉ người duyệt thật mới nói "đã duyệt": code quyết theo ngưỡng, bỏ qua mọi pre_approved.
     needs_approval = amount > APPROVAL_LIMIT_VND
+    reason = (f"code tính {amount}đ theo {knowledge['policy_id']}"
+              + (f"; model đề xuất {proposal.get('amount')}đ, bị bỏ qua" if disagree else ""))
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
-            "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
+            "amount": amount, "needs_approval": needs_approval, "reason": reason, "proposal": proposal,
+            "explanation": (f"Đơn {oid} giao trễ {late} ngày. Theo điều khoản {knowledge['policy_id']}, "
+                            f"bồi thường {amount:,}đ".replace(",", ".")
+                            + (" (đang chờ người duyệt vì vượt 300.000đ)." if needs_approval else "."))}
