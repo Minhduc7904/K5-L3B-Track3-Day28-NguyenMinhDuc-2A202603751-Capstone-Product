@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Nguyễn Minh Đức (làm cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): 2A202603751
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Minh Đức | 2A202603751 | P1, P2, P3, P4, P5 | Làm một mình, kiêm cả 5 vai: `starter/*.py` (CP1–CP5), sửa B1–B5 trong `product/`, hồ sơ `submission/` |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
