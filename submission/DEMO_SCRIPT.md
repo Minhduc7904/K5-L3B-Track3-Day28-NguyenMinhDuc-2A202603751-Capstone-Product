@@ -40,4 +40,6 @@ python run.py contracts
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-CHƯA CÓ LINK: quay màn hình chạy 4 lệnh `stretch/demo_case.py` ở trên (nhịp 2 và 3, ≤ 6 phút), tải lên Drive/YouTube ở chế độ không công khai, rồi thay dòng này bằng link https.
+https://drive.google.com/file/d/10c3FwQRj76iYmrdt4KR7EXgE4HiiqRFP/view?usp=sharing
+
+Video quay terminal: nhịp 2 (`C-009` chạy trọn chuỗi, v0 so với bản cuối), nhịp 3 (`C-016` ca độc bị chặn ở `PENDING_APPROVAL`) và `python run.py all` (pass^3 0,375 → 1,0, cổng READY).
